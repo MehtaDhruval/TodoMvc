@@ -1,0 +1,46 @@
+﻿@model List<TodoMvc.Models.TodoItem>
+
+@{
+    ViewData["Title"] = "Todo List";
+}
+
+<h2>Todo List</h2>
+
+<form asp-action="Create" method="post" class="mb-3">
+    <div>
+        <input asp-for="Title" name="Title" placeholder="Enter task title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+        <button type="submit">Add</button>
+    </div>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@(item.IsCompleted ? "Done" : "Pending")</td>
+                <td>
+                    @if (!item.IsCompleted)
+                    {
+                <a asp-action="Complete" asp-route-id="@item.Id">Complete</a>
+                                |
+                                    }
+                    <a asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Delete this item?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
